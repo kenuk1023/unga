@@ -67,3 +67,11 @@ Streamlit 画面 (app/streamlit_app.py)
 ## 8. セキュリティ
 
 APIキーは `.env` または画面入力（セッション内のみ）で扱い、リポジトリ・DB・ログ・CSVには保存しない。
+
+## 9. R / Shiny 版（`r/`）
+
+Python 版と同じ機能を R だけで提供する。`r/R/` に Python の各モジュールと1対1で対応する関数群（`normalize.R`, `storage.R`, `comtrade.R`, `metrics.R`, `simulation.R`, `network.R`, `export.R`, `reference.R`）を置き、`app.R` が Shiny 画面を構成する。
+
+- DB スキーマ・ビュー・出典の付け方・欠損の扱い・指標の式は Python 版と同一。同じ `data/gaw.duckdb` を読み書きできる（DuckDB の仕様上、同時に開けるのは一方のみ）。
+- 両版のテストは同じ合成フィクスチャ（`tests/fixtures/`）と同じ手計算値（HHI 4,600、途絶試算の不足600・充足500 など）を検証し、計算の一致を保証する。
+- CSV の `result_sha256` は数値の書式が言語ごとに異なるため、版をまたいでは一致しない（同じ版の中では再現する）。
