@@ -1,0 +1,15 @@
+{
+  "_fixture_note": "合成テストデータ（SYNTHETIC TEST FIXTURE）。実在の統計値ではありません。Comtrade API 応答の形式のみを模しています。分析・報告に使用しないでください。",
+  "elapsedTime": "0.1 secs",
+  "count": 7,
+  "data": [
+    {"typeCode":"C","freqCode":"A","refYear":2023,"refMonth":52,"period":"2023","reporterCode":392,"reporterISO":"JPN","reporterDesc":"Japan","flowCode":"M","partnerCode":0,"partnerISO":"W00","partnerDesc":"World","partner2Code":0,"classificationCode":"H6","cmdCode":"2846","cmdDesc":"Rare-earth compounds","customsCode":"C00","motCode":0,"primaryValue":1000.0,"cifvalue":1000.0,"fobvalue":null,"netWgt":0.0,"qty":null,"qtyUnitCode":8,"isReported":true,"isAggregate":false},
+    {"typeCode":"C","freqCode":"A","refYear":2023,"refMonth":52,"period":"2023","reporterCode":392,"reporterISO":"JPN","reporterDesc":"Japan","flowCode":"M","partnerCode":156,"partnerISO":"CHN","partnerDesc":"China","partner2Code":0,"classificationCode":"H6","cmdCode":"2846","cmdDesc":"Rare-earth compounds","customsCode":"C00","motCode":0,"primaryValue":600.0,"isReported":true,"isAggregate":false},
+    {"typeCode":"C","freqCode":"A","refYear":2023,"refMonth":52,"period":"2023","reporterCode":392,"reporterISO":"JPN","reporterDesc":"Japan","flowCode":"M","partnerCode":704,"partnerISO":"VNM","partnerDesc":"Viet Nam","partner2Code":0,"classificationCode":"H6","cmdCode":"2846","cmdDesc":"Rare-earth compounds","customsCode":"C00","motCode":0,"primaryValue":300.0,"isReported":true,"isAggregate":false},
+    {"typeCode":"C","freqCode":"A","refYear":2023,"refMonth":52,"period":"2023","reporterCode":392,"reporterISO":"JPN","reporterDesc":"Japan","flowCode":"M","partnerCode":250,"partnerISO":"FRA","partnerDesc":"France","partner2Code":0,"classificationCode":"H6","cmdCode":"2846","cmdDesc":"Rare-earth compounds","customsCode":"C00","motCode":0,"primaryValue":100.0,"isReported":true,"isAggregate":false},
+    {"typeCode":"C","freqCode":"A","refYear":2023,"refMonth":52,"period":"2023","reporterCode":392,"reporterISO":"JPN","reporterDesc":"Japan","flowCode":"M","partnerCode":36,"partnerISO":"AUS","partnerDesc":"Australia","partner2Code":0,"classificationCode":"H6","cmdCode":"2846","cmdDesc":"Rare-earth compounds","customsCode":"C00","motCode":0,"primaryValue":0.0,"isReported":true,"isAggregate":false},
+    {"typeCode":"C","freqCode":"A","refYear":2023,"refMonth":52,"period":"2023","reporterCode":392,"reporterISO":"JPN","reporterDesc":"Japan","flowCode":"M","partnerCode":842,"partnerISO":"USA","partnerDesc":"USA","partner2Code":0,"classificationCode":"H6","cmdCode":"2846","cmdDesc":"Rare-earth compounds","customsCode":"C00","motCode":0,"primaryValue":null,"isReported":false,"isAggregate":false},
+    {"typeCode":"C","freqCode":"A","refYear":2023,"refMonth":52,"period":"2023","reporterCode":392,"reporterISO":"JPN","reporterDesc":"Japan","flowCode":"M","partnerCode":156,"partnerISO":"CHN","partnerDesc":"China","partner2Code":0,"classificationCode":"H6","cmdCode":"2846","cmdDesc":"Rare-earth compounds","customsCode":"C00","motCode":1000,"primaryValue":550.0,"isReported":true,"isAggregate":false}
+  ],
+  "error": ""
+}
