@@ -30,7 +30,7 @@ gaw_ui <- function() {
         shiny::h3("Comtrade 公式サイトの CSV を取り込む"),
         shiny::p(class = "note", "comtradeplus.un.org でダウンロードした CSV を取り込めます。取得日は実際にダウンロードした日を入力してください。"),
         shiny::fileInput("c_file", "CSVファイル", accept = ".csv"),
-        shiny::dateInput("c_date", "ダウンロードした日", value = NA),
+        shiny::dateInput("c_date", "ダウンロードした日（初期値は今日。実際の日付に直してください）", value = NULL),
         shiny::actionButton("c_go", "CSVを取り込む"),
         shiny::uiOutput("c_msg"),
         shiny::hr(),

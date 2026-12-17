@@ -26,8 +26,10 @@ SELECT * EXCLUDE (rn) FROM (
 
 gaw_store_open <- function(db_path = ":memory:") {
   if (db_path != ":memory:") dir.create(dirname(db_path), recursive = TRUE, showWarnings = FALSE)
-  con <- DBI::dbConnect(duckdb::duckdb(), dbdir = db_path)
-  DBI::dbExecute(con, "SET TimeZone='UTC'")
+  # shared_home = FALSE: 拡張機能の保存先に関する案内表示を抑止（引数のない古い版でも動くよう確認）
+  drv <- if ("shared_home" %in% names(formals(duckdb::duckdb))) duckdb::duckdb(shared_home = FALSE) else duckdb::duckdb()
+  con <- DBI::dbConnect(drv, dbdir = db_path)
+  # R 版 duckdb は ICU 拡張を同梱しないため TimeZone 設定は行わない（TIMESTAMPTZ は UTC で保持される）
   for (s in GAW_SCHEMA) DBI::dbExecute(con, s)
   con
 }

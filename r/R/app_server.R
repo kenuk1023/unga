@@ -94,9 +94,11 @@ gaw_server_factory <- function(settings, http_get = gaw_http_get) {
       o <- opts()
       if (!nrow(o)) return(gaw_msg("info", "まだデータがありません。「① データ取得」タブで取得してください。"))
       reps <- o[!duplicated(o$reporter_code), ]
+      with_m <- reps$reporter_code[reps$reporter_code %in% o$reporter_code[o$flow_code == "M"]]
       shiny::fluidRow(
         shiny::column(4, shiny::selectInput(paste0(prefix, "rep"), "報告国（分析対象の国）",
-                                            stats::setNames(reps$reporter_code, paste(reps$reporter_code, reps$reporter_desc)))),
+                                            stats::setNames(reps$reporter_code, paste(reps$reporter_code, reps$reporter_desc)),
+                                            selected = if (length(with_m)) with_m[1] else reps$reporter_code[1])),
         shiny::column(4, shiny::uiOutput(paste0(prefix, "cmd_ui"))),
         shiny::column(4, shiny::uiOutput(paste0(prefix, "flow_ui"))))
     }
@@ -162,7 +164,8 @@ gaw_server_factory <- function(settings, http_get = gaw_http_get) {
         nir)
     })
     output$a_bar <- plotly::renderPlotly({
-      t <- a_res()$table; v <- utils::head(t[!is.na(t$value), ], 15); shiny::req(nrow(v))
+      t <- a_res()$table; v <- utils::head(t[!is.na(t$value), ], 15)
+      shiny::validate(shiny::need(nrow(v) > 0, "相手国別のデータがありません（World 計のみ、または全て欠損）。"))
       v$partner_label <- factor(v$partner_label, levels = rev(v$partner_label))
       plotly::layout(plotly::plot_ly(v, x = ~share, y = ~partner_label, type = "bar", orientation = "h"),
                      title = paste(input$a_period, "相手国別シェア（上位15）"),
