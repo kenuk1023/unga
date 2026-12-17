@@ -4,7 +4,7 @@ Python（Streamlit）版と同じ機能を、**R と RStudio だけ**で使え�
 
 ## 1. 準備（最初の1回だけ）
 
-1. **R をインストール**: https://cran.r-project.org/bin/windows/base/ から最新版をダウンロードしてインストールします（4.3 以上）。
+1. **R をインストール**: https://cran.r-project.org/bin/windows/base/ から**最新版**をダウンロードしてインストールします。古い版（例: 4.2）では必要な部品の完成品が配布されておらず、インストールに1時間以上かかったり失敗したりします。
 2. **RStudio をインストール**: https://posit.co/download/rstudio-desktop/ から無料版をインストールします。
 3. **ツール一式をダウンロード**して展開します（GitHub の「Code」→「Download ZIP」）。
 4. 展開したフォルダの中の **`r` フォルダにある `gaw.Rproj` をダブルクリック**します。RStudio が開きます。
@@ -46,6 +46,7 @@ gaw_store_close(con)
 
 | 症状 | 対処 |
 |---|---|
+| 「Run App」や `setup.R` の後、`g++ ... duckdb ...` という文字が延々と流れる | 古い R で DuckDB をコンパイルしています。コンソールの赤い「Stop」で止め、R を最新版に更新し、RStudio を再起動して `setup.R` を再度 Source |
 | `setup.R` で duckdb のインストールに失敗 | RStudio を再起動して再度「Source」。会社のネットワークではプロキシ設定が必要な場合があります |
 | 「Run App」が表示されない | `app.R` を開いているか確認。または コンソールで `shiny::runApp()` |
 | 「database is locked」等のエラー | Python 版の画面が開いていれば閉じる（同じデータファイルは同時に1つの版しか使えません） |
